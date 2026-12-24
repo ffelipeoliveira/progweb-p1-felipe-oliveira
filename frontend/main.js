@@ -131,7 +131,7 @@ function cancelarEdicao() {
   impressoes.set({ editandoId: null });
 }
 
-function iniciarCrud({ service, view, mensagens }) {
+function iniciarCrud({ service, view, mensagens, resumoId }) {
   const estado = criarStore({
     status: 'carregando',
     items: [],
@@ -147,6 +147,10 @@ function iniciarCrud({ service, view, mensagens }) {
     try {
       const items = await service.listar();
       estado.set({ status: items.length ? 'sucesso' : 'vazio', items });
+      if (resumoId) {
+        const resumo = document.querySelector(`#${resumoId}`);
+        if (resumo) resumo.textContent = String(items.length);
+      }
     } catch (e) {
       estado.set({ status: 'erro', erro: e.message });
     }
@@ -191,6 +195,7 @@ function iniciarCrud({ service, view, mensagens }) {
       aviso.sucesso(mensagens.removido);
       if (estado.get().editandoId === id) cancelar();
       await carregar();
+      document.querySelector('#titulo-materiais-cadastrados')?.focus();
     } catch (e) {
       aviso.erro(e.message);
     }
@@ -211,6 +216,7 @@ async function removerModelo(id) {
     aviso.sucesso('Modelo 3D removido.');
     if (modelos.get().editandoId === id) cancelarEdicaoModelo();
     await carregarModelos();
+    document.querySelector('#titulo-modelos-cadastrados')?.focus();
   } catch (e) {
     aviso.erro(e.message);
   }
@@ -224,6 +230,7 @@ async function removerImpressao(id) {
     aviso.sucesso('Impressão removida.');
     if (impressoes.get().editandoId === id) cancelarEdicao();
     await carregarImpressoes();
+    document.querySelector('#titulo-impressoes-cadastradas')?.focus();
   } catch (e) {
     aviso.erro(e.message);
   }
@@ -248,6 +255,7 @@ impressaoView.aoClicarNaLista({
 iniciarCrud({
   service: materialService,
   view: materialView,
+  resumoId: 'materiais-total',
   mensagens: {
     artigo: 'o material',
     cadastrado: 'Material cadastrado.',

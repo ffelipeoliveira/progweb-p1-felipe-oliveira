@@ -16,11 +16,6 @@
   transform: translateY(0);
 }
 
-.btn-outline-primary {
-  color: #084298;
-  border-color: #084298;
-}
-
 /* A linha que está sendo editada fica destacada */
 tr.editando > td {
   background-color: var(--bs-warning-bg-subtle);
