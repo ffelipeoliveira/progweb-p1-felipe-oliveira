@@ -1,0 +1,161 @@
+/* Painel de clientes */
+body {
+  min-height: 100vh;
+  font-size: 14px;
+  color: #20252a;
+  background: #f7f9fb;
+}
+
+.topo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: #153b50;
+  color: #fff;
+}
+
+.topo h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.container {
+  max-width: 1100px;
+  padding-top: 24px;
+  padding-bottom: 48px;
+}
+
+h2 {
+  margin: 0 0 16px;
+  font-size: 18px;
+  color: #153b50;
+}
+
+.campo {
+  margin-bottom: 12px;
+}
+
+.campo label {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 700;
+}
+
+.campo small {
+  display: block;
+  margin-top: 4px;
+}
+
+.form-control {
+  min-height: 44px;
+  font-size: 14px;
+  border: 1px solid #697780;
+}
+
+.erro-campo {
+  color: #a94442;
+  font-weight: 700;
+}
+
+.acoes-formulario {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.botao {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.botao-principal {
+  color: #fff;
+  background: #176b87;
+  border-color: #176b87;
+}
+
+.botao-secundario {
+  color: #153b50;
+  background: #fff;
+  border-color: #697780;
+}
+
+.botao:disabled,
+.acao:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.table {
+  background: #fff;
+  border: 1px solid #d7dde2;
+  vertical-align: middle;
+}
+
+.table th {
+  color: #fff;
+  background: #31566a;
+  border-bottom: 0;
+}
+
+.table td {
+  color: #20252a;
+  border-color: #d7dde2;
+}
+
+.acao {
+  min-height: 36px;
+  min-width: 64px;
+  margin: 2px;
+  padding: 6px 8px;
+  border: 1px solid;
+  border-radius: 4px;
+  background: #fff;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.botao-acao {
+  color: #176b87;
+  border-color: #176b87;
+}
+
+.botao-remover {
+  color: #a94442;
+  border-color: #a94442;
+}
+
+.status {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  max-width: 420px;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid #697780;
+  border-radius: 4px;
+  background: #fff;
+  color: #20252a;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 16%);
+}
+
+.status:empty {
+  display: none;
+}
+
+.status.erro {
+  color: #7a1717;
+  border-color: #a94442;
+  background: #fff2f2;
+}
+
+:focus-visible {
+  outline: 3px solid #ffbf47 !important;
+  outline-offset: 3px;
+}

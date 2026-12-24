@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="bg-body-tertiary">
+  <a class="skip-link" href="#conteudo-principal">Ir para o conteúdo principal</a>
   <header class="bg-primary text-white py-3 mb-4">
     <div class="container">
       <h1 class="h3 mb-0">Impressões 3D</h1>
@@ -26,10 +27,21 @@
     </div>
   </nav>
 
-  <main class="container">
+  <main id="conteudo-principal" class="container" tabindex="-1">
     <div id="aviso" class="alert d-none" role="status" aria-live="polite"></div>
-
-    <section id="modelos" class="row g-4 mb-5" aria-labelledby="titulo-modelo">
+      <div class="col-lg-8">
+        <div class="row g-3 mb-3">
+          <div class="col-lg-4"><div class="card shadow-sm h-100"><div class="card-body">
+            <h2 class="h6 text-muted">Modelos 3D cadastrados</h2><p id="modelos-total" class="h3 mb-0">0</p>
+          </div></div></div>
+          <div class="col-lg-4"><div class="card shadow-sm h-100"><div class="card-body">
+            <h2 class="h6 text-muted">Impressões registradas</h2><p id="impressoes-total" class="h3 mb-0">0</p>
+          </div></div></div>
+          <div class="col-lg-4"><div class="card shadow-sm h-100"><div class="card-body">
+            <h2 class="h6 text-muted">Materiais cadastrados</h2><p id="materiais-total" class="h3 mb-0">0</p>
+          </div></div></div>
+        </div>
+        <section id="modelos" class="row g-4 mb-5" aria-labelledby="titulo-modelo">
       <div class="col-lg-4">
         <div class="card shadow-sm">
           <div class="card-header"><h2 id="titulo-modelo" class="h5 mb-0">Cadastrar modelo 3D</h2></div>
@@ -39,12 +51,18 @@
               <input id="mod-peso" name="peso" type="number" class="form-control" min="0.01" step="0.01" required>
             </div>
             <div class="mb-3">
-              <label for="mod-tamanho" class="form-label">Tamanho</label>
-              <input id="mod-tamanho" name="tamanho" type="text" class="form-control" placeholder="Ex.: 10 × 10 × 10 cm" required>
+              <label for="mod-tamanho" class="form-label">Dimensões (comprimento × largura × altura)</label>
+              <input id="mod-tamanho" name="tamanho" type="text" class="form-control"
+                     placeholder="Ex.: 10 × 10 × 10 cm"
+                     aria-describedby="mod-tamanho-ajuda" required>
+              <div id="mod-tamanho-ajuda" class="form-text">Informe em centímetros, separado pelo símbolo ×.</div>
             </div>
             <div class="mb-3">
               <label for="mod-url" class="form-label">Link</label>
-              <input id="mod-url" name="url" type="url" class="form-control" placeholder="Ex.: https://makerworld.com/pt/models/3649928-knitted-jesus" required>
+              <input id="mod-url" name="url" type="url" class="form-control"
+                     placeholder="Ex.: https://makerworld.com/pt/models/3649928-knitted-jesus"
+                     aria-describedby="mod-url-ajuda" required>
+              <div id="mod-url-ajuda" class="form-text">Cole o endereço completo da página do modelo.</div>
             </div>
             <div class="d-flex gap-2">
               <button id="mod-salvar" type="submit" class="btn btn-primary">Cadastrar modelo</button>
@@ -53,17 +71,8 @@
           </form>
         </div>
       </div>
-      <div class="col-lg-8">
-        <div class="row g-3 mb-3">
-          <div class="col-sm-6"><div class="card shadow-sm h-100"><div class="card-body">
-            <h2 class="h6 text-muted">Modelos 3D cadastrados</h2><p id="modelos-total" class="h3 mb-0">0</p>
-          </div></div></div>
-          <div class="col-sm-6"><div class="card shadow-sm h-100"><div class="card-body">
-            <h2 class="h6 text-muted">Impressões registradas</h2><p id="impressoes-total" class="h3 mb-0">0</p>
-          </div></div></div>
-        </div>
         <div class="card shadow-sm">
-          <div class="card-header"><h2 class="h5 mb-0">Modelos 3D</h2></div>
+          <div class="card-header"><h2 id="titulo-modelos-cadastrados" class="h5 mb-0" tabindex="-1">Modelos 3D</h2></div>
           <div class="card-body">
             <div id="modelos-carregando" class="text-center py-4">
               <div class="spinner-border text-primary" aria-hidden="true"></div>
@@ -76,7 +85,7 @@
             <p id="modelos-vazio" class="text-muted text-center py-4 mb-0 d-none">Nenhum modelo cadastrado. Use o formulário para adicionar o primeiro.</p>
             <div id="modelos-sucesso" class="table-responsive d-none">
               <table class="table table-hover align-middle mb-0">
-                <thead><tr><th>#</th><th>Tamanho</th><th>Peso</th><th>URL</th><th class="text-end">Ações</th></tr></thead>
+                <thead><tr><th scope="col">#</th><th scope="col">Dimensões</th><th scope="col">Peso</th><th scope="col">Link do modelo</th><th scope="col" class="text-end">Ações</th></tr></thead>
                 <tbody id="modelos-linhas"></tbody>
               </table>
             </div>
@@ -112,7 +121,7 @@
       <div class="col-lg-8">
         <div class="card shadow-sm">
           <div class="card-header d-flex justify-content-between align-items-center">
-            <h2 class="h5 mb-0">Materiais</h2><span class="text-muted small">Cadastrados: <strong id="mat-total">0</strong></span>
+            <h2 id="titulo-materiais-cadastrados" class="h5 mb-0" tabindex="-1">Materiais</h2><span class="text-muted small">Cadastrados: <strong id="mat-total">0</strong></span>
           </div>
           <div class="card-body">
             <div id="mat-carregando" class="text-center py-4">
@@ -160,7 +169,7 @@
           <h2 class="h6 text-muted">Custo total registrado</h2><p id="impressoes-custo-total" class="h3 mb-0">R$ 0,00</p>
         </div></div></div></div>
         <div class="card shadow-sm">
-          <div class="card-header"><h2 class="h5 mb-0">Impressões</h2></div>
+          <div class="card-header"><h2 id="titulo-impressoes-cadastradas" class="h5 mb-0" tabindex="-1">Impressões</h2></div>
           <div class="card-body">
             <div id="impressoes-carregando" class="text-center py-4">
               <div class="spinner-border text-primary" aria-hidden="true"></div>

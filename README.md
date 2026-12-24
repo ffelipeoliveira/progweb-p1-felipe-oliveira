@@ -5,7 +5,7 @@ Projeto 1 da disciplina Programação Web (UEPB, 2026.2).
 
 - **Aplicação:** https://regis3darchiver.vercel.app
 - **API:** https://regis3darchiver.onrender.com
-- **Vídeo de apresentação:** (link)
+- **Vídeo de apresentação:** [(link)](https://youtu.be/qYgwVr-p35M)
 
 > A API está no plano grátis do Render: o primeiro acesso pode levar cerca de
 > um minuto, e os dados voltam aos de exemplo a cada reinício do serviço.

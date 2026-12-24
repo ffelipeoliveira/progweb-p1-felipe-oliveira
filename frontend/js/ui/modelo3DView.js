@@ -22,6 +22,25 @@ function celula(texto, classe = '') {
   return td;
 }
 
+function celulaLink(url) {
+  const td = document.createElement('td');
+  if (!url) return td;
+
+  const link = document.createElement('a');
+  link.href = url;
+  link.textContent = 'Abrir modelo';
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  link.className = 'link-primary';
+  td.append(link);
+  return td;
+}
+
+function formatarDimensoes(tamanho) {
+  const texto = String(tamanho ?? '').trim();
+  return /(?:cm|mm|m)\b/i.test(texto) ? texto : `${texto} cm`;
+}
+
 function botao(texto, acao, id, classe) {
   const button = document.createElement('button');
   button.type = 'button';
@@ -45,9 +64,9 @@ function linha(modelo, editandoId, salvando) {
 
   tr.append(
     celula(String(modelo.id), 'numero'),
-    celula(modelo.tamanho),
+    celula(formatarDimensoes(modelo.tamanho)),
     celula(`${modelo.peso} g`, 'numero text-nowrap'),
-    celula(modelo.url ?? ''),
+    celulaLink(modelo.url),
     acoes,
   );
   return tr;

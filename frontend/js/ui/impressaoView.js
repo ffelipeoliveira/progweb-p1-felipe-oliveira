@@ -60,7 +60,7 @@ function linha(impressao, modelos, materiais, editandoId, salvando) {
 
   tr.append(
     celula(String(impressao.id), 'numero'),
-    celula(modelo ? `#${modelo.id} · ${modelo.tamanho}` : `#${impressao.modelo3DId}`),
+    celula(modelo ? `${modelo.tamanho} · ${modelo.peso} g` : `Modelo #${impressao.modelo3DId}`),
     celula(material ? `#${material.id} · ${material.tipo} · ${material.marca}` : `#${impressao.materialId}`),
     celula(moeda.format(impressao.custo), 'numero text-nowrap'),
     acoes,
